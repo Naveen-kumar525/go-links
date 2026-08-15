@@ -26,4 +26,5 @@ func register(r *gin.Engine, links *handler.LinkHandler) {
 	r.POST("/api/links", links.CreateLink)
 	r.GET("/api/links", links.ListLinks)
 	r.GET("/go/:slug", links.Redirect)
+	r.DELETE("/api/links/:slug", links.DeleteLink)
 }

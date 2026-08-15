@@ -20,3 +20,7 @@ export async function createLink(request: CreateLinkRequest): Promise<Link> {
   const response = await api.post<Link>("/api/links", request);
   return response.data;
 }
+
+export async function deleteLink(slug: string): Promise<void> {
+  await api.delete(`/api/links/${slug}`);
+}

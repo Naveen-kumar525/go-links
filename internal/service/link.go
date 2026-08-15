@@ -53,3 +53,14 @@ func (s *LinkService) Resolve(ctx context.Context, slug string) (*model.Link, er
 	}
 	return s.repo.FindBySlug(ctx, slug)
 }
+
+func (s *LinkService) DeleteBySlug(ctx context.Context, slug string) error {
+	slug = validation.NormalizeSlug(slug)
+	if slug == "" {
+		return repository.ErrNotFound
+	}
+	if err := s.repo.DeleteBySlug(ctx, slug); err != nil {
+		return err
+	}
+	return nil
+}
