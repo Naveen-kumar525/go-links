@@ -67,3 +67,11 @@ func writeServiceError(c *gin.Context, err error) {
 	}
 	c.JSON(http.StatusInternalServerError, gin.H{"error": "internal server error"})
 }
+
+func (h *LinkHandler) DeleteLink(c *gin.Context) {
+	if err := h.links.DeleteBySlug(c.Request.Context(), c.Param("slug")); err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
+}

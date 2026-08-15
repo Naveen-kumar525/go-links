@@ -41,7 +41,7 @@ function App() {
       {error && <p>{error}</p>}
 
       {!loading && !error && (
-        <LinkTable links={links} />
+        <LinkTable links={links} onLinkDeleted={loadLinks} />
       )}
     </main>
   );

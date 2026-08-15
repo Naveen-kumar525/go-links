@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"strings"
+	"fmt"
 
 	"github.com/Naveen-kumar525/go-links/internal/model"
 	"gorm.io/driver/sqlite"
@@ -64,6 +65,19 @@ func (r *GormLinkRepository) List(ctx context.Context) ([]model.Link, error) {
 		return nil, err
 	}
 	return links, nil
+}
+
+func (r *GormLinkRepository) DeleteBySlug(ctx context.Context, slug string) error {
+	//result := r.db.WithContext(ctx).Delete(&model.Link{}, "slug = ?", slug)
+	fmt.Println("Deleting link with slug:", slug)
+	result := r.db.WithContext(ctx).Where("slug = ?", slug).Delete(&model.Link{})
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected == 0 {
+		return ErrNotFound
+	}
+	return nil
 }
 
 func isUniqueViolation(err error) bool {

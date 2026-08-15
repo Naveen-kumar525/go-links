@@ -11,4 +11,5 @@ type LinkRepository interface {
 	Create(ctx context.Context, link *model.Link) error
 	FindBySlug(ctx context.Context, slug string) (*model.Link, error)
 	List(ctx context.Context) ([]model.Link, error)
+	DeleteBySlug(ctx context.Context, slug string) error
 }

@@ -15,6 +15,11 @@ func newTestRepo(t *testing.T) *GormLinkRepository {
 	if err != nil {
 		t.Fatalf("OpenDB: %v", err)
 	}
+	sqlDB, err := db.DB()
+	if err != nil {
+		t.Fatalf("db.DB: %v", err)
+	}
+	t.Cleanup(func() { _ = sqlDB.Close() })
 	return NewGormLinkRepository(db)
 }
 

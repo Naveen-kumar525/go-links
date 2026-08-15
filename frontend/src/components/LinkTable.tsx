@@ -1,18 +1,43 @@
-import { API_BASE_URL } from "../api";
+import { useState } from "react";
+import { API_BASE_URL, deleteLink } from "../api";
 import { Link } from "../types";
 
 interface LinkTableProps {
   links: Link[];
+  onLinkDeleted: () => void;
 }
 
-function LinkTable({ links }: LinkTableProps) {
+function LinkTable({ links, onLinkDeleted }: LinkTableProps) {
+  const [deletingSlug, setDeletingSlug] = useState("");
+  const [error, setError] = useState("");
+
   if (links.length === 0) {
     return <p>No shortcuts have been created yet.</p>;
+  }
+
+  async function handleDelete(slug: string) {
+    setError("");
+    setDeletingSlug(slug);
+
+    try {
+      await deleteLink(slug);
+      onLinkDeleted();
+    } catch (err: any) {
+      if (err.response?.status === 404) {
+        setError("Shortcut not found.");
+      } else {
+        setError("Failed to delete shortcut.");
+      }
+    } finally {
+      setDeletingSlug("");
+    }
   }
 
   return (
     <section>
       <h2>Existing Go Links</h2>
+
+      {error && <p>{error}</p>}
 
       <table>
         <thead>
@@ -46,6 +71,14 @@ function LinkTable({ links }: LinkTableProps) {
                 >
                   Open
                 </a>
+                {" "}
+                <button
+                  type="button"
+                  onClick={() => handleDelete(link.slug)}
+                  disabled={deletingSlug === link.slug}
+                >
+                  {deletingSlug === link.slug ? "Deleting..." : "Delete"}
+                </button>
               </td>
             </tr>
           ))}
